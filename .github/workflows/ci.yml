@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check YAML syntax
+        run: |
+          python3 - << 'PY'
+          from pathlib import Path
+          import yaml
+
+          for p in Path(".").rglob("*.yml"):
+              if ".git" in p.parts:
+                  continue
+              yaml.safe_load(p.read_text(encoding="utf-8"))
+          print("All YAML files parsed cleanly.")
+          PY
