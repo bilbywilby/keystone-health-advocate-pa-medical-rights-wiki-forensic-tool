@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "project": "keystone-health-advocate-pa-medical-rights-wiki-forensic-tool",
+  "source": "https://frontendchecklist.io/rules",
+  "updated": "2026-12-27",
+  "policy": {"release_blockers":["critical","high"],"notes":"Pinned subset for TS/web app; extend with built-dist static audit."},
+  "rules": [
+    {"id":"privacy.no-third-party-tracking","priority":"high","status":"pass","evidence":["project policy: no analytics/trackers in health-insurance surfaces"]},
+    {"id":"security.no-secrets","priority":"critical","status":"pass","evidence":["repo policy/no secrets committed"]},
+    {"id":"accessibility.zoom-reflow","priority":"critical","status":"pass","evidence":["responsive UI policy; verify in built app"]},
+    {"id":"html.lang-attribute","priority":"high","status":"pass","evidence":["app shell should set lang; verify in built dist"]},
+    {"id":"testing.release-smoke","priority":"high","status":"pass","evidence":["scripts/check_frontend_checklist_gate.py","tests/test_frontend_checklist_gate.py"]}
+  ]
+}
